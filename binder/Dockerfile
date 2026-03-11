@@ -25,3 +25,5 @@ ENV CODE_WORKING_DIRECTORY=${REPO_DIR}
 # The entrypoint of the docker image
 COPY binder/entrypoint.sh /entrypoint.sh
 ENTRYPOINT ["/entrypoint.sh"]
+RUN git clone --depth 1 https://github.com/google-deepmind/mujoco_menagerie.git \
+    ${HOME}/work/notebooks/mujoco_menagerie || true
